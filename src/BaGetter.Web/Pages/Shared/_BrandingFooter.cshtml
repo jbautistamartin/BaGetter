@@ -1,0 +1,11 @@
+@using BaGetter.Web.Extensions
+@using Microsoft.Extensions.Options
+@inject IOptionsSnapshot<BrandingOptions> BrandingOptions
+@{
+    // Company mention in the footer. Renders nothing when no company name is configured.
+    var branding = BrandingOptions.Value;
+}
+@if (BrandingExtensions.HasValue(branding.CompanyName))
+{
+    <p class="branding-footer">Internal repository of @branding.CompanyName</p>
+}

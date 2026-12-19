@@ -1,0 +1,24 @@
+@using BaGetter.Web.Extensions
+@using Microsoft.Extensions.Options
+@inject IOptionsSnapshot<BrandingOptions> BrandingOptions
+@{
+    // Optional branding (see BrandingOptions). Renders nothing when branding is not configured.
+    var branding = BrandingOptions.Value;
+    var color = branding.GetColor();
+}
+@if (color != null || branding.HasBanner() || branding.HasCompany())
+{
+    <link rel="stylesheet" href="~/_content/BaGetter.Web/css/branding.css" asp-append-version="true" />
+}
+@if (color != null)
+{
+    <style>
+        :root {
+            --branding-color: @color;
+            --navbar-bg-color: @color;
+            --navbar-border-color: color-mix(in srgb, @color 70%, black);
+            --navbar-text-color: #fff;
+            --navbar-active-text-color: #fff;
+        }
+    </style>
+}

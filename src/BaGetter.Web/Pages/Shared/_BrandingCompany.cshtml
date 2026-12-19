@@ -1,0 +1,27 @@
+@using BaGetter.Web.Extensions
+@using Microsoft.Extensions.Options
+@inject IOptionsSnapshot<BrandingOptions> BrandingOptions
+@{
+    // Company brand at the left of the navigation bar. Renders nothing when no company is configured.
+    var branding = BrandingOptions.Value;
+    var logoUrl = Url.ResolveBrandingUrl(branding.CompanyLogoUrl);
+    var companyUrl = Url.ResolveBrandingUrl(branding.CompanyUrl);
+    var tagline = branding.GetCompanyTagline();
+}
+@if (branding.HasCompany())
+{
+    <a class="navbar-brand branding-company" href="@(companyUrl ?? Url.Page("/Index"))">
+        @if (logoUrl != null)
+        {
+            <img class="branding-company-logo" src="@logoUrl" alt="@branding.CompanyName" />
+        }
+        @if (BrandingExtensions.HasValue(branding.CompanyName))
+        {
+            <span class="branding-company-name">@branding.CompanyName</span>
+        }
+        @if (BrandingExtensions.HasValue(tagline))
+        {
+            <span class="branding-company-tagline">@tagline</span>
+        }
+    </a>
+}
