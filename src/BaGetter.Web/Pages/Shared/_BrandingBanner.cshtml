@@ -1,0 +1,60 @@
+@using BaGetter.Web.Extensions
+@using Microsoft.Extensions.Options
+@inject IOptionsSnapshot<BrandingOptions> BrandingOptions
+@inject IUrlGenerator UrlGenerator
+@{
+    // Info banner below the navigation bar: environment, purpose, feed URL, contact and docs.
+    // Renders nothing when none of those settings is configured.
+    var branding = BrandingOptions.Value;
+    var contactUrl = Url.ResolveBrandingUrl(branding.ContactUrl);
+    var docsUrl = Url.ResolveBrandingUrl(branding.DocsUrl);
+}
+@if (branding.HasBanner())
+{
+    <div class="branding-banner@(branding.GetColor() != null ? " branding-banner-colored" : "")" role="note" aria-label="Repository information">
+        <div class="container">
+            <div class="branding-banner-main">
+                @if (BrandingExtensions.HasValue(branding.Environment))
+                {
+                    <span class="branding-environment">@branding.Environment.Trim()</span>
+                }
+                @if (BrandingExtensions.HasValue(branding.Title))
+                {
+                    <strong class="branding-title">@branding.Title</strong>
+                }
+                @if (BrandingExtensions.HasValue(branding.Description))
+                {
+                    <span class="branding-description">@branding.Description</span>
+                }
+            </div>
+
+            @if (branding.ShowFeedUrl || BrandingExtensions.HasValue(branding.ContactText) || contactUrl != null || docsUrl != null)
+            {
+                <div class="branding-banner-details">
+                    @if (branding.ShowFeedUrl)
+                    {
+                        <span class="branding-detail">Feed: <code class="branding-feed-url">@UrlGenerator.GetServiceIndexUrl()</code></span>
+                    }
+                    @if (BrandingExtensions.HasValue(branding.ContactText) || contactUrl != null)
+                    {
+                        <span class="branding-detail">
+                            Contact:
+                            @if (contactUrl != null)
+                            {
+                                <a href="@contactUrl">@(BrandingExtensions.HasValue(branding.ContactText) ? branding.ContactText : contactUrl)</a>
+                            }
+                            else
+                            {
+                                @branding.ContactText
+                            }
+                        </span>
+                    }
+                    @if (docsUrl != null)
+                    {
+                        <span class="branding-detail"><a href="@docsUrl" target="_blank" rel="noopener noreferrer">@branding.GetDocsText()</a></span>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+}

@@ -5,6 +5,7 @@
 
 @inject IOptions<StatisticsOptions> StatisticsOptions
 @inject ApplicationVersion Version
+@inject IOptionsSnapshot<BrandingOptions> BrandingOptions
 
 <!DOCTYPE html>
 <html lang="en">
@@ -15,13 +16,14 @@
     <meta name="author" content="@Version.Authors">
     @Html.AddReleaseMetaTags()
 
-    <link rel="shortcut icon" href="~/_content/BaGetter.Web/favicon.ico">
+    <link rel="shortcut icon" href="@Url.ResolveBrandingUrl(BrandingOptions.Value.IconUrl, "~/_content/BaGetter.Web/favicon.ico")">
 
     <link rel="stylesheet" href="~/_content/BaGetter.Web/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/_content/BaGetter.Web/lib/office-ui-fabric-core/dist/css/fabric.min.css" />
     <link rel="stylesheet" href="~/_content/BaGetter.Web/css/site.css" />
+    <partial name="_BrandingHead" />
 
-    <title>@ViewData["Title"] - BaGetter</title>
+    <title>@BrandingOptions.Value.GetPageTitle(ViewData["Title"] as string)</title>
 </head>
 <body>
     <header>
@@ -29,6 +31,7 @@
             <div class="container">
                 <div class="row">
                     <div id="navbar" class="col-sm-12">
+                        <partial name="_BrandingCompany" />
                         <ul class="nav navbar-nav" role="tablist">
                             <li role="presentation"><a asp-area="" asp-page="/Index" role="tab" nav-link><span>Packages</span></a></li>
                             <li role="presentation"><a asp-area="" asp-page="/Upload" role="tab" nav-link><span>Upload</span></a></li>
@@ -70,6 +73,7 @@
                 </div>
             </div>
         </nav>
+        <partial name="_BrandingBanner" />
     </header>
 
     <main role="main" class="container main-container">
@@ -77,6 +81,7 @@
     </main>
 
     <footer class="footer">
+        <partial name="_BrandingFooter" />
         <p>
             Version: @Version.Version
         </p>

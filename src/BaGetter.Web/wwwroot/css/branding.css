@@ -1,0 +1,109 @@
+/* Optional branding (see BrandingOptions). Only loaded when branding is configured.
+   Colors come from the --branding-color variable set by _BrandingHead.cshtml. */
+
+/* Company brand in the navigation bar
+-------------------------------------------------- */
+.navbar-inverse .navbar-brand.branding-company,
+.navbar-inverse .navbar-brand.branding-company:hover,
+.navbar-inverse .navbar-brand.branding-company:focus {
+  /* Same font size, line height and vertical padding as the navbar links (site.css: .nav > li > a),
+     so the company name shares their baseline */
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  height: auto;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 0;
+  font-size: 16px;
+  line-height: 22px;
+  margin-left: 0 !important;
+  color: var(--navbar-active-text-color);
+}
+
+.branding-company-logo {
+  align-self: center;
+  max-height: 24px;
+  width: auto;
+}
+
+.branding-company-name {
+  font-weight: 600;
+}
+
+.branding-company-tagline {
+  font-weight: 100;
+  opacity: 0.85;
+}
+
+.branding-company-tagline::before {
+  content: "\00b7";
+  margin-right: 8px;
+}
+
+/* Info banner below the navigation bar
+-------------------------------------------------- */
+.branding-banner {
+  margin-top: -20px; /* sit right below the navbar, which has a 20px bottom margin */
+  margin-bottom: 20px;
+  padding: 10px 0;
+  background-color: var(--tabbed-info-bg-color);
+  color: var(--text-color);
+  border-bottom: 1px solid var(--navbar-border-color);
+}
+
+.branding-banner-colored {
+  background-color: color-mix(in srgb, var(--branding-color) 80%, black);
+  color: #fff;
+}
+
+.branding-banner a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.branding-banner-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 16px;
+}
+
+.branding-environment {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background-color: #fff;
+  color: var(--branding-color, var(--navbar-bg-color));
+}
+
+.branding-banner-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 6px;
+  font-size: 13px;
+  opacity: 0.95;
+}
+
+.branding-feed-url {
+  padding: 1px 6px;
+  background-color: rgba(0, 0, 0, 0.25);
+  color: inherit;
+  user-select: all;
+}
+
+.branding-banner:not(.branding-banner-colored) .branding-feed-url {
+  background-color: var(--code-bg-color);
+  color: var(--code-text-color);
+}
+
+/* Footer
+-------------------------------------------------- */
+.branding-footer {
+  margin-bottom: 4px;
+}
